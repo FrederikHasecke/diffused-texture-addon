@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.5](https://github.com/FrederikHasecke/diffused-texture-addon/compare/diffused_texture_addon-v0.3.4...diffused_texture_addon-v0.3.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** require filelock&gt;=4.3.0 to address security advisories ([5203b69](https://github.com/FrederikHasecke/diffused-texture-addon/commit/5203b69d59f24a00f30e511545dc503cc58107b8))
+* **deps:** require filelock&gt;=4.3.0 to address security advisories ([1ec4893](https://github.com/FrederikHasecke/diffused-texture-addon/commit/1ec4893fd46b05ed09e0b4dd8f5b816a72c704fd))
+
 ## [0.3.4](https://github.com/FrederikHasecke/diffused-texture-addon/compare/diffused_texture_addon-v0.3.3...diffused_texture_addon-v0.3.4) (2026-10-24)
 
 
