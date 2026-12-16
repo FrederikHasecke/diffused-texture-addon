@@ -10,6 +10,6 @@ peft>=0.19.1
 urllib3>=2.8.0
 # Security floors for transitive dependencies of huggingface-hub, requests, and torch.
 certifi>=2026.10.19
-filelock>=4.2.1
+filelock>=4.3.0
 # torch only requires setuptools on Python 3.12+.
 setuptools>=84.1.0
