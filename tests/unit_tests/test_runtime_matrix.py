@@ -127,6 +127,7 @@ def _runtime_requirements_by_name(
             ("pillow", "12.3.0", "13.0.0"),
             ("certifi", "2026.6.17", "2026.10.19"),
             ("filelock", "4.2.12", "4.3.0"),
+            ("transformers", "5.24.1", "5.25.0"),
         )
     ]
     + [(_PY313_LANE, "setuptools", "84.0.0", "84.1.0")],
