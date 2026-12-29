@@ -127,6 +127,7 @@ def _runtime_requirements_by_name(
             ("pillow", "12.3.0", "13.0.0"),
             ("certifi", "2026.6.17", "2026.10.19"),
             ("filelock", "4.2.12", "4.3.0"),
+            ("transformers", "5.24.1", "5.25.0"),
         )
     ]
     + [(_PY313_LANE, "setuptools", "84.0.0", "84.1.0")],
@@ -141,6 +142,32 @@ def test_runtime_requirements_exclude_vulnerable_dependency_versions(
 
     assert vulnerable not in requirements[package].specifier
     assert patched in requirements[package].specifier
+
+
+@pytest.mark.parametrize(
+    ("lane", "package", "incompatible", "compatible"),
+    [
+        (lane, *versions)
+        for lane in (_PY311_LANE, _PY313_LANE)
+        for versions in (
+            # transformers>=5.25.0 requires huggingface-hub>=2.4.0, which
+            # diffusers only accepts starting at 0.42.0.
+            ("diffusers", "0.41.0", "0.42.0"),
+            # transformers>=5.25.0 enforces MIN_PEFT_VERSION = "0.22.0".
+            ("peft", "0.21.0", "0.22.0"),
+        )
+    ],
+)
+def test_runtime_requirements_enforce_transformers_compatibility_floors(
+    lane: tuple[tuple[int, int, int], tuple[int, int]],
+    package: str,
+    incompatible: str,
+    compatible: str,
+) -> None:
+    requirements = _runtime_requirements_by_name(*lane)
+
+    assert incompatible not in requirements[package].specifier
+    assert compatible in requirements[package].specifier
 
 
 def test_py311_runtime_does_not_add_setuptools() -> None:
