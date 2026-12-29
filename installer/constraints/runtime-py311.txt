@@ -6,7 +6,7 @@ diffusers>=0.42.0
 transformers>=5.25.0
 accelerate>=1.14.0
 safetensors>=0.8.0
-peft>=0.19.1
+peft>=0.22.0
 urllib3>=2.8.0
 # Security floors for transitive dependencies of huggingface-hub, requests, and torch.
 certifi>=2026.10.19

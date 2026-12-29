@@ -144,6 +144,32 @@ def test_runtime_requirements_exclude_vulnerable_dependency_versions(
     assert patched in requirements[package].specifier
 
 
+@pytest.mark.parametrize(
+    ("lane", "package", "incompatible", "compatible"),
+    [
+        (lane, *versions)
+        for lane in (_PY311_LANE, _PY313_LANE)
+        for versions in (
+            # transformers>=5.25.0 requires huggingface-hub>=2.4.0, which
+            # diffusers only accepts starting at 0.42.0.
+            ("diffusers", "0.41.0", "0.42.0"),
+            # transformers>=5.25.0 enforces MIN_PEFT_VERSION = "0.22.0".
+            ("peft", "0.21.0", "0.22.0"),
+        )
+    ],
+)
+def test_runtime_requirements_enforce_transformers_compatibility_floors(
+    lane: tuple[tuple[int, int, int], tuple[int, int]],
+    package: str,
+    incompatible: str,
+    compatible: str,
+) -> None:
+    requirements = _runtime_requirements_by_name(*lane)
+
+    assert incompatible not in requirements[package].specifier
+    assert compatible in requirements[package].specifier
+
+
 def test_py311_runtime_does_not_add_setuptools() -> None:
     # torch only depends on setuptools for Python 3.12+. Installing it into the
     # Python 3.11 target would also activate its distutils .pth hook in Blender.
