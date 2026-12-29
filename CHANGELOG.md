@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.6](https://github.com/FrederikHasecke/diffused-texture-addon/compare/diffused_texture_addon-v0.3.5...diffused_texture_addon-v0.3.6) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** require peft&gt;=0.22.0 for transformers&gt;=5.25.0 compatibility ([f4cb4b0](https://github.com/FrederikHasecke/diffused-texture-addon/commit/f4cb4b05b00c76f6d51c59c425258fe83b510dcd))
+* **deps:** require transformers&gt;=5.25.0 to address security advisory ([5f48859](https://github.com/FrederikHasecke/diffused-texture-addon/commit/5f488596d5d70a69a6d336477ef917e60c5548ed))
+* **deps:** require transformers&gt;=5.25.0 to address security advisory ([a9d12d9](https://github.com/FrederikHasecke/diffused-texture-addon/commit/a9d12d929bef670afea3c57478568d41161a80db))
+
 ## [0.3.5](https://github.com/FrederikHasecke/diffused-texture-addon/compare/diffused_texture_addon-v0.3.4...diffused_texture_addon-v0.3.5) (2026-12-16)
 
 
